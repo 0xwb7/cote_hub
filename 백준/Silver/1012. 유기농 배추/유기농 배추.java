@@ -5,21 +5,21 @@ import java.util.StringTokenizer;
 
 public class Main {
 
-    static int t, m, n, k;
-    static int[][] arr;
+    private static int m, n, k;
+    private static int[][] arr;
 
-    static int[] dx = {0, 0, -1, 1};
-    static int[] dy = {-1, 1, 0, 0};
+    private static final int[] dx = {0, 0, -1, 1};
+    private static final int[] dy = {-1, 1, 0, 0};
 
-    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    private static final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-    public static void testCaseInput() throws IOException {
-        t = Integer.parseInt(br.readLine());
+    private static int testCaseInput() throws IOException {
+        return Integer.parseInt(br.readLine());
     }
 
-    public static void input() throws IOException {
+    private static void input() throws IOException {
         StringTokenizer st;
-        
+
         st = new StringTokenizer(br.readLine());
 
         m = Integer.parseInt(st.nextToken());
@@ -38,7 +38,7 @@ public class Main {
         }
     }
 
-    public static void dfs(int y, int x) {
+    private static void dfs(int y, int x) {
         arr[y][x] = 0;
 
         for (int i = 0; i < 4; i++) {
@@ -55,24 +55,27 @@ public class Main {
         }
     }
 
-    public static void run() throws IOException {
-        testCaseInput();
+    private static int countWorms() {
+        int cnt = 0;
+
+        for (int j = 0; j < n; j++) {
+            for (int k = 0; k < m; k++) {
+                if (arr[j][k] == 1) {
+                    dfs(j, k);
+                    cnt++;
+                }
+            }
+        }
+
+        return cnt;
+    }
+
+    private static void run() throws IOException {
+        int t = testCaseInput();
 
         for (int i = 0; i < t; i++) {
             input();
-
-            int cnt = 0;
-
-            for (int j = 0; j < n; j++) {
-                for (int k = 0; k < m; k++) {
-                    if (arr[j][k] == 1) {
-                        dfs(j, k);
-                        cnt++;
-                    }
-                }
-            }
-
-            System.out.println(cnt);
+            System.out.println(countWorms());
         }
     }
 
