@@ -1,13 +1,39 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 public class Main {
+
     static int n, m, r, c, d;
     static int[][] arr;
 
-    static class Robot {
+    public static void input() throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+
+        arr = new int[n][m];
+
+        st = new StringTokenizer(br.readLine());
+
+        r = Integer.parseInt(st.nextToken());
+        c = Integer.parseInt(st.nextToken());
+        d = Integer.parseInt(st.nextToken());
+
+        for (int i = 0; i < n; i++) {
+            st = new StringTokenizer(br.readLine());
+
+            for (int j = 0; j < m; j++) {
+                arr[i][j] = Integer.parseInt(st.nextToken());
+            }
+        }
+    }
+
+    private static class Robot {
         private int r;
         private int c;
         private int d;
@@ -51,6 +77,13 @@ public class Main {
             }
         }
 
+        private void clean() {
+            if (arr[r][c] == 0) {
+                arr[r][c] = 2;
+                cnt++;
+            }
+        }
+
         private boolean check() {
             for (int i = 0; i < 4; i++) {
                 if (arr[r + dr[i]][c + dc[i]] == 0) {
@@ -59,13 +92,6 @@ public class Main {
             }
 
             return false;
-        }
-
-        private void clean() {
-            if (arr[r][c] == 0) {
-                arr[r][c] = 2;
-                cnt++;
-            }
         }
 
         public int run() {
@@ -86,37 +112,11 @@ public class Main {
         }
     }
 
-    private static void input() throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
-
-        n = Integer.parseInt(st.nextToken());
-        m = Integer.parseInt(st.nextToken());
-
-        st = new StringTokenizer(br.readLine());
-
-        r = Integer.parseInt(st.nextToken());
-        c = Integer.parseInt(st.nextToken());
-        d = Integer.parseInt(st.nextToken());
-
-        arr = new int[n][m];
-
-        for (int i = 0; i < n; i++) {
-            st = new StringTokenizer(br.readLine());
-
-            for (int j = 0; j < m; j++) {
-                arr[i][j] = Integer.parseInt(st.nextToken());
-            }
-        }
-    }
-
     public static void main(String[] args) throws IOException {
         input();
 
         Robot robot = new Robot(r, c, d, arr);
 
-        int cnt = robot.run();
-
-        System.out.println(cnt);
+        System.out.println(robot.run());
     }
 }
